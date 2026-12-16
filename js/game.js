@@ -288,7 +288,7 @@ boardBotEl.addEventListener('click', (e) => {
     setTimeout(executeBotTurn, 700);
 });
 
-// Inisialisasi Permainan
+ // Inisialisasi Permainan
 const initGame = () => {
     state = {
         playerMatrix: createEmptyMatrix(),
@@ -316,20 +316,22 @@ const initGame = () => {
     // Mengatur status giliran
     turnStatusEl.textContent = 'Giliran Anda: Klik Radar Musuh!';
 
+    // Membuat ulang kedua grid agar tidak ada gambar lama
+    renderOceanGrid(boardPlayerEl, 'player');
+    renderOceanGrid(boardBotEl, 'bot');
+
     // Menempatkan kapal secara acak
     placeShipsRandomly(state.playerMatrix, boardPlayerEl, true);
     placeShipsRandomly(state.botMatrix, boardBotEl, false);
 
+    // Memperbarui tampilan skor dan akurasi
     updateScoreboard();
     updateAccuracy();
 };
 
-// Menampilkan grid pada kedua board
-renderOceanGrid(boardPlayerEl, 'player');
-renderOceanGrid(boardBotEl, 'bot');
-
-// Menjalankan permainan
+// Menjalankan permainan pertama kali
 initGame();
 
+// Event listener tombol reset dan play again
 document.querySelector('#btn-reset').addEventListener('click', initGame);
 document.querySelector('#btn-play-again').addEventListener('click', initGame);
